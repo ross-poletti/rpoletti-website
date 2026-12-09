@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Page from "../components/Page.jsx";
 import PostCard from "../components/PostCard.jsx";
+import Cmd from "../components/Cmd.jsx";
 import { posts } from "../data/posts.js";
 
 // EDIT ME: what you're doing right now. Keep each line short.
@@ -26,6 +27,9 @@ export default function Home() {
   return (
     <Page as="div" className="page home">
       <section className="hero" aria-labelledby="hero-name">
+        <p className="hero-cmd" aria-hidden="true">
+          <span className="cmd-ps">$</span> whoami
+        </p>
         <h1 id="hero-name" className="hero-name">
           Ross Poletti
         </h1>
@@ -49,6 +53,7 @@ export default function Home() {
         <h2 id="right-now-title" className="right-now-title">
           <span className="status-dot" aria-hidden="true" />
           Right now
+          <Cmd className="cmd-end">uptime</Cmd>
         </h2>
         <dl className="right-now-grid">
           {rightNow.map((item) => (
@@ -75,6 +80,7 @@ export default function Home() {
       <section className="home-posts" aria-labelledby="home-posts-title">
         <div className="section-head">
           <h2 id="home-posts-title">Latest writing</h2>
+          <Cmd>ls ~/blog</Cmd>
           <Link className="text-link" to="/blog">
             All posts
           </Link>

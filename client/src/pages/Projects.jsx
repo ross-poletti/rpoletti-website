@@ -1,5 +1,6 @@
 import Page from "../components/Page.jsx";
 import Rack from "../components/Rack.jsx";
+import Cmd from "../components/Cmd.jsx";
 
 // EDIT ME: add a repoUrl to any entry to show a "View source" link.
 const projects = [
@@ -150,7 +151,10 @@ export default function Projects() {
         </p>
 
         <div className="homelab-grid">
-          <Rack units={rackUnits} />
+          <div>
+            <Cmd className="rack-cmd">kubectl get nodes</Cmd>
+            <Rack units={rackUnits} />
+          </div>
 
           <div className="cluster-list">
             <h3>On the cluster</h3>

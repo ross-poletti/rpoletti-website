@@ -17,7 +17,13 @@ const links = [
 
 // The sheet materializes out of the Menu button (transform-origin: top right)
 // and leaves along the same path it came in on.
-const sheetHidden = { opacity: 0, scale: 0.94, y: -8, filter: "blur(10px)" };
+/** The working directory in the brand prompt follows the page, like `cd`. */
+function promptPath(pathname) {
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed ? `~${trimmed}` : "~";
+}
+
+const sheetHidden ={ opacity: 0, scale: 0.94, y: -8, filter: "blur(10px)" };
 const sheetShown = { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" };
 
 export default function Nav() {
@@ -54,8 +60,14 @@ export default function Nav() {
   return (
     <header className="site-nav" data-scrolled={scrolled || undefined} ref={headerRef}>
       <div className="nav-inner">
-        <Link to="/" className="brand">
-          Ross Poletti
+        <Link to="/" className="brand" aria-label="Ross Poletti, home">
+          <span className="brand-host" aria-hidden="true">
+            ross@poletti
+          </span>
+          <span className="brand-path" aria-hidden="true">
+            <span className="brand-dir">:{promptPath(pathname)}</span>$
+          </span>
+          <span className="cursor" aria-hidden="true" />
         </Link>
 
         <nav className="nav-desktop" aria-label="Primary">
