@@ -13,7 +13,7 @@
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* Neutrals */
-  --bg: #0f1115;
+  --bg: #121a2c;
   --text: #f5f5f7;
   --text-2: rgba(245, 245, 247, 0.76);
   --text-3: rgba(245, 245, 247, 0.56);
@@ -27,9 +27,9 @@
   --danger: #ff8a8a;
 
   /* Materials: bigger surfaces read thicker (more blur, deeper shadow). */
-  --material-thin: rgba(36, 39, 46, 0.55);
-  --material: rgba(32, 35, 42, 0.58);
-  --material-chrome: rgba(17, 19, 24, 0.68);
+  --material-thin: rgba(26, 32, 50, 0.5);
+  --material: rgba(22, 28, 44, 0.55);
+  --material-chrome: rgba(16, 22, 36, 0.6);
   --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.18);
   --shadow-lg: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.28),
@@ -82,11 +82,28 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* Aurora: mint, blue and violet light pooled over a deep teal-to-indigo
+     base. Bright where the eye starts (top), calmer behind long content. */
   background:
-    radial-gradient(60rem 38rem at 12% -12%, rgba(91, 227, 166, 0.2), transparent 62%),
-    radial-gradient(52rem 34rem at 96% -4%, rgba(120, 150, 255, 0.18), transparent 62%),
-    radial-gradient(46rem 30rem at 70% 55%, rgba(190, 130, 255, 0.06), transparent 65%),
-    radial-gradient(70rem 42rem at 40% 120%, rgba(91, 227, 166, 0.1), transparent 62%);
+    radial-gradient(70rem 46rem at 6% -12%, rgba(64, 224, 170, 0.4), transparent 60%),
+    radial-gradient(62rem 44rem at 102% -2%, rgba(96, 132, 255, 0.4), transparent 60%),
+    radial-gradient(56rem 40rem at 88% 72%, rgba(168, 112, 255, 0.24), transparent 62%),
+    radial-gradient(60rem 40rem at -4% 96%, rgba(40, 190, 210, 0.22), transparent 60%),
+    linear-gradient(160deg, #0f222b 0%, #131a35 52%, #1b1533 100%);
+}
+
+/* Faint dot grid (a nod to the homelab / terminal side), fading out
+   toward the bottom so it never competes with content. */
+#root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
 }
 
 /* Fine grain keeps the large gradients from banding. */
@@ -155,7 +172,7 @@ p {
   top: 100%;
   height: 24px;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(15, 17, 21, 0.5), transparent);
+  background: linear-gradient(to bottom, rgba(16, 22, 36, 0.45), transparent);
   opacity: 0;
   transition: opacity 240ms var(--ease-out);
 }
@@ -341,7 +358,7 @@ p {
   /* Solid on purpose: it sits inside the nav's own blur layer, and a
      translucent material stacked on another loses legibility (Chrome also
      composites a translucent fill here so page text ghosts through). */
-  background: #23262d;
+  background: #1c2338;
   box-shadow: var(--shadow-lg), var(--panel-highlight);
   transform-origin: top right; /* emerges from the Menu button */
 }
@@ -1109,7 +1126,7 @@ main {
 }
 
 .field select option {
-  background: #1d2026;
+  background: #182036;
   color: var(--text);
 }
 
@@ -1258,15 +1275,15 @@ main {
   }
 
   .site-nav {
-    background: #14161a;
+    background: #121a2c;
   }
 
   .mobile-sheet {
-    background: #23262d;
+    background: #1c2338;
   }
 
   .panel {
-    background: #1d2026;
+    background: #182036;
   }
 }
 
@@ -1279,6 +1296,6 @@ main {
   }
 
   .panel {
-    background: #1a1c21;
+    background: #161d31;
   }
 }
