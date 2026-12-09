@@ -35,7 +35,7 @@ export default function Home() {
         </h1>
         <p className="hero-intro">
           {/* EDIT ME: a sentence or two on what you're building or into right now. */}
-          I study computer engineering at Cal Poly and work as an IT technician at
+          I study Computer Engineering at Cal Poly and work as an IT technician at
           Redwire. At home I run a small Kubernetes cluster that hosts this site and
           the other things I build.
         </p>

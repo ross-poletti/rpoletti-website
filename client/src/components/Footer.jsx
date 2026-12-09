@@ -7,7 +7,7 @@ export default function Footer() {
         <p className="footer-name">
           <Link to="/">Ross Poletti</Link>
         </p>
-        <p>Computer engineering at Cal Poly, San Luis Obispo</p>
+        <p>Computer Engineering at Cal Poly, San Luis Obispo</p>
         <p>
           Served from my home K3s cluster. &copy; {new Date().getFullYear()}
         </p>
