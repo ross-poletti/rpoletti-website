@@ -55,7 +55,6 @@ const rackUnits = [
     height: 3,
     runs: [
       { host: "deputy-04, 05", what: "K3s workers" },
-      { what: "Vaultwarden" },
       { what: "File and photo storage" }
     ]
   }
