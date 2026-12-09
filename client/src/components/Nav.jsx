@@ -53,10 +53,8 @@ export default function Nav() {
   return (
     <header className="site-nav" data-scrolled={scrolled || undefined} ref={headerRef}>
       <div className="nav-inner">
-        <Link to="/" className="brand" aria-label="Ross Poletti, home">
-          <span className="brand-prompt">ross@poletti</span>
-          <span className="brand-path">:~$</span>
-          <span className="cursor" aria-hidden="true" />
+        <Link to="/" className="brand">
+          Ross Poletti
         </Link>
 
         <nav className="nav-desktop" aria-label="Primary">

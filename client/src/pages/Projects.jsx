@@ -1,49 +1,121 @@
-import { motion } from "motion/react";
 import Page from "../components/Page.jsx";
-import Card from "../components/Card.jsx";
-import { rise } from "../lib/motion.js";
+import Rack from "../components/Rack.jsx";
 
-// EDIT ME: add a repoUrl to any entry to show a "View source" link on that card.
+// EDIT ME: add a repoUrl to any entry to show a "View source" link.
 const projects = [
   {
     name: "Poletti Pump Service",
+    url: "https://polettipumpservice.com",
     description:
-      "Marketing site and service-inquiry form built for a local pump and well service company.",
+      "Marketing site and service-inquiry form for a local pump and well service company.",
     stack: ["Node.js", "Express", "Nodemailer"],
     repoUrl: null
   },
   {
     name: "Car Maintenance Log",
     description:
-      "Self-hosted vehicle maintenance tracker that reads live from Google Sheets and calculates upcoming maintenance due dates.",
+      "Self-hosted vehicle maintenance tracker that reads live from Google Sheets and works out when maintenance is next due.",
     stack: ["React", "Vite", "Express"],
     repoUrl: null
   }
 ];
 
-const hardware = [
-  { label: "Location", value: "Home server rack" },
-  { label: "Cluster Nodes", value: "3x Dell OptiPlex, running Debian + K3s" },
-  { label: "Hypervisor", value: "Proxmox VE" },
-  { label: "Storage", value: "NAS running Unraid" }
+// Physical machines, top of the rack to the bottom. Source: Obsidian vault
+// (Homelab/homelab-infrastructure, device-naming-scheme, ollama-server),
+// updated 2026-12-08. Hostnames are shown only where the name is in use.
+// The marshal nodes are physical Dell OptiPlex machines (confirmed by Ross).
+const controlPlane = ["marshal-01", "marshal-02", "marshal-03"].map((host) => ({
+  name: "Dell OptiPlex",
+  kind: "Debian",
+  height: 1,
+  runs: [{ host, what: "K3s control plane" }]
+}));
+
+const rackUnits = [
+  ...controlPlane,
+  {
+    name: "Proxmox host",
+    kind: "Hypervisor for network VMs",
+    height: 2,
+    runs: [
+      { what: "pfSense firewall, segmented VLANs" },
+      { host: "pony-express", what: "Cloudflare Tunnel" },
+      { host: "lookout", what: "LibreNMS monitoring" }
+    ]
+  },
+  {
+    name: "GPU server",
+    kind: "Proxmox, RTX 3070 Ti passed through",
+    height: 2,
+    runs: [{ host: "doc", what: "Ollama and Open WebUI for local models" }]
+  },
+  {
+    name: "Unraid NAS",
+    kind: "Storage and extra compute",
+    height: 3,
+    runs: [
+      { host: "deputy-04, 05", what: "K3s workers" },
+      { what: "Vaultwarden" },
+      { what: "File and photo storage" }
+    ]
+  }
 ];
 
-const services = [
-  { label: "Orchestration", value: "K3s cluster, GitOps-managed with FluxCD" },
-  { label: "Routing & Firewall", value: "pfSense, virtualized on Proxmox" },
-  { label: "Network Monitoring", value: "LibreNMS, virtualized on Proxmox" },
-  { label: "Game Server", value: "Minecraft server, virtualized on Proxmox" },
-  { label: "Photo & Video Backup", value: "Immich, self-hosted on the K3s cluster" },
-  { label: "Git & CI", value: "Self-hosted Gitea, mirrored to GitHub Actions" },
-  { label: "Registry", value: "Images built and pushed to GHCR on every merge" },
-  { label: "Rollout", value: "Keel polls the registry and redeploys automatically" },
-  { label: "Ingress", value: "Cloudflare Tunnel — no ports exposed to the internet" }
+const clusterApps = [
+  "This site",
+  "polettipumpservice.com",
+  "Car maintenance log",
+  "samuelpsmith.us",
+  "Immich photo backup",
+  "n8n automation"
 ];
 
-function ProjectCard({ project }) {
+const clusterPlatform = [
+  "Flux for GitOps",
+  "Keel for image updates",
+  "SOPS and age for secrets",
+  "Traefik and MetalLB",
+  "Longhorn storage",
+  "cert-manager",
+  "Rancher"
+];
+
+// The real path from a commit to a running pod. In order, so numbered.
+const pipeline = [
+  {
+    title: "Push",
+    body: "Work lands on the staging branch first. Production only moves when staging is merged into main."
+  },
+  {
+    title: "Build",
+    body: "Each merge builds a container image and pushes it to GitHub Container Registry."
+  },
+  {
+    title: "Roll out",
+    body: "Keel watches the registry. When a new image appears, it updates the running Deployment."
+  },
+  {
+    title: "Reconcile",
+    body: "Flux pulls a private config repo about once a minute and makes the cluster match it. Secrets in that repo are encrypted with SOPS and age, and only the cluster can decrypt them."
+  },
+  {
+    title: "Serve",
+    body: "Traffic reaches the cluster through an outbound-only Cloudflare Tunnel, so no ports are open at home. The firewall keeps internet-facing machines away from everything else."
+  }
+];
+
+function ProjectRow({ project }) {
   return (
-    <Card className="project-card">
-      <h3>{project.name}</h3>
+    <article className="project-row">
+      <h3>
+        {project.url ? (
+          <a href={project.url} target="_blank" rel="noreferrer">
+            {project.name}
+          </a>
+        ) : (
+          project.name
+        )}
+      </h3>
       <p>{project.description}</p>
       <ul className="tag-list">
         {project.stack.map((tech) => (
@@ -51,56 +123,66 @@ function ProjectCard({ project }) {
         ))}
       </ul>
       {project.repoUrl ? (
-        <a className="project-link" href={project.repoUrl} target="_blank" rel="noreferrer">
-          View source <span className="arrow">&rarr;</span>
+        <a className="text-link" href={project.repoUrl} target="_blank" rel="noreferrer">
+          View source
         </a>
       ) : null}
-    </Card>
-  );
-}
-
-function InfraGrid({ items }) {
-  return (
-    <div className="infra-grid">
-      {items.map((item) => (
-        <Card as="div" className="infra-item" key={item.label}>
-          <span>{item.label}</span>
-          <strong>{item.value}</strong>
-        </Card>
-      ))}
-    </div>
+    </article>
   );
 }
 
 export default function Projects() {
   return (
     <Page>
-      <motion.h2 variants={rise}>Projects</motion.h2>
-      <div className="project-grid">
+      <h2>Projects</h2>
+      <div className="project-list">
         {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+          <ProjectRow key={project.name} project={project} />
         ))}
       </div>
 
-      <motion.h3 className="subsection-heading" variants={rise}>
-        Homelab
-      </motion.h3>
-      <motion.p className="page-intro" variants={rise}>
-        Self-hosted infrastructure built around three Dell OptiPlex nodes running
-        Debian and K3s, which host everything I build and deploy — including this
-        site — alongside a separate Proxmox server for virtualization and a NAS for
-        storage.
-      </motion.p>
+      <section className="homelab" aria-labelledby="homelab-title">
+        <h2 id="homelab-title">Homelab</h2>
+        <p className="page-intro">
+          Everything I build, including this site, runs on hardware at home: a
+          five-node K3s cluster made of three Dell OptiPlex machines and two
+          workers on the NAS, plus a Proxmox host for the network and a GPU server
+          for local AI models.
+        </p>
 
-      <motion.h4 className="subsection-heading nested" variants={rise}>
-        Hardware
-      </motion.h4>
-      <InfraGrid items={hardware} />
+        <div className="homelab-grid">
+          <Rack units={rackUnits} />
 
-      <motion.h4 className="subsection-heading nested" variants={rise}>
-        Services
-      </motion.h4>
-      <InfraGrid items={services} />
+          <div className="cluster-list">
+            <h3>On the cluster</h3>
+            <h4 className="meta">Apps</h4>
+            <ul>
+              {clusterApps.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <h4 className="meta">Platform</h4>
+            <ul>
+              {clusterPlatform.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <h3 className="subsection-heading">How a change reaches production</h3>
+        <ol className="pipeline">
+          {pipeline.map((step, index) => (
+            <li key={step.title}>
+              <span className="pipeline-num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h4>{step.title}</h4>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </Page>
   );
 }
