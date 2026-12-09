@@ -1,3 +1,8 @@
+import { motion } from "motion/react";
+import Page from "../components/Page.jsx";
+import Card from "../components/Card.jsx";
+import { rise } from "../lib/motion.js";
+
 // EDIT ME: add your real hands-on projects here — what you worked on, what you did,
 // and the outcome. One entry per project; `tags` is optional.
 const handsOnProjects = [
@@ -11,7 +16,7 @@ const handsOnProjects = [
 
 function HandsOnCard({ project }) {
   return (
-    <article className="panel project-card">
+    <Card className="project-card">
       <span className="cert-issuer">{project.category}</span>
       <h3>{project.name}</h3>
       <p>{project.description}</p>
@@ -22,18 +27,18 @@ function HandsOnCard({ project }) {
           ))}
         </ul>
       ) : null}
-    </article>
+    </Card>
   );
 }
 
 export default function HandsOn() {
   return (
-    <section className="page">
-      <h2>Hands-On Projects</h2>
-      <p className="page-intro">
+    <Page>
+      <motion.h2 variants={rise}>Hands-On Projects</motion.h2>
+      <motion.p className="page-intro" variants={rise}>
         Beyond software, I like working with my hands — vehicle maintenance and
         repair, and other physical builds.
-      </p>
+      </motion.p>
       {handsOnProjects.length ? (
         <div className="project-grid">
           {handsOnProjects.map((project) => (
@@ -41,8 +46,10 @@ export default function HandsOn() {
           ))}
         </div>
       ) : (
-        <p className="page-intro">More project write-ups coming soon.</p>
+        <motion.p className="page-intro" variants={rise}>
+          More project write-ups coming soon.
+        </motion.p>
       )}
-    </section>
+    </Page>
   );
 }

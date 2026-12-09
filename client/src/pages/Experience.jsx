@@ -1,3 +1,8 @@
+import { motion } from "motion/react";
+import Page from "../components/Page.jsx";
+import Card from "../components/Card.jsx";
+import { rise } from "../lib/motion.js";
+
 const experience = [
   {
     role: "IT Technician",
@@ -35,7 +40,7 @@ const experience = [
 
 function ExperienceItem({ item }) {
   return (
-    <article className="panel experience-item">
+    <Card className="experience-item">
       <div className="experience-header">
         <div>
           <h3 className="experience-role">{item.role}</h3>
@@ -49,19 +54,19 @@ function ExperienceItem({ item }) {
           <li key={skill}>{skill}</li>
         ))}
       </ul>
-    </article>
+    </Card>
   );
 }
 
 export default function Experience() {
   return (
-    <section className="page">
-      <h2>Experience</h2>
+    <Page>
+      <motion.h2 variants={rise}>Experience</motion.h2>
       <div className="experience-list">
         {experience.map((item) => (
           <ExperienceItem key={`${item.company}-${item.role}`} item={item} />
         ))}
       </div>
-    </section>
+    </Page>
   );
 }

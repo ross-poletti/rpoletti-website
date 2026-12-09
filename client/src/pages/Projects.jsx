@@ -1,3 +1,8 @@
+import { motion } from "motion/react";
+import Page from "../components/Page.jsx";
+import Card from "../components/Card.jsx";
+import { rise } from "../lib/motion.js";
+
 // EDIT ME: add a repoUrl to any entry to show a "View source" link on that card.
 const projects = [
   {
@@ -37,7 +42,7 @@ const services = [
 
 function ProjectCard({ project }) {
   return (
-    <article className="panel project-card">
+    <Card className="project-card">
       <h3>{project.name}</h3>
       <p>{project.description}</p>
       <ul className="tag-list">
@@ -47,10 +52,10 @@ function ProjectCard({ project }) {
       </ul>
       {project.repoUrl ? (
         <a className="project-link" href={project.repoUrl} target="_blank" rel="noreferrer">
-          View source &rarr;
+          View source <span className="arrow">&rarr;</span>
         </a>
       ) : null}
-    </article>
+    </Card>
   );
 }
 
@@ -58,10 +63,10 @@ function InfraGrid({ items }) {
   return (
     <div className="infra-grid">
       {items.map((item) => (
-        <div className="panel infra-item" key={item.label}>
+        <Card as="div" className="infra-item" key={item.label}>
           <span>{item.label}</span>
           <strong>{item.value}</strong>
-        </div>
+        </Card>
       ))}
     </div>
   );
@@ -69,27 +74,33 @@ function InfraGrid({ items }) {
 
 export default function Projects() {
   return (
-    <section className="page">
-      <h2>Projects</h2>
+    <Page>
+      <motion.h2 variants={rise}>Projects</motion.h2>
       <div className="project-grid">
         {projects.map((project) => (
           <ProjectCard key={project.name} project={project} />
         ))}
       </div>
 
-      <h3 className="subsection-heading">Homelab</h3>
-      <p className="page-intro">
+      <motion.h3 className="subsection-heading" variants={rise}>
+        Homelab
+      </motion.h3>
+      <motion.p className="page-intro" variants={rise}>
         Self-hosted infrastructure built around three Dell OptiPlex nodes running
         Debian and K3s, which host everything I build and deploy — including this
         site — alongside a separate Proxmox server for virtualization and a NAS for
         storage.
-      </p>
+      </motion.p>
 
-      <h4 className="subsection-heading nested">Hardware</h4>
+      <motion.h4 className="subsection-heading nested" variants={rise}>
+        Hardware
+      </motion.h4>
       <InfraGrid items={hardware} />
 
-      <h4 className="subsection-heading nested">Services</h4>
+      <motion.h4 className="subsection-heading nested" variants={rise}>
+        Services
+      </motion.h4>
       <InfraGrid items={services} />
-    </section>
+    </Page>
   );
 }

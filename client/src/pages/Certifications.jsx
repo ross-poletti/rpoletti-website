@@ -1,3 +1,8 @@
+import { motion } from "motion/react";
+import Page from "../components/Page.jsx";
+import Card from "../components/Card.jsx";
+import { rise } from "../lib/motion.js";
+
 // EDIT ME: add a "date" (e.g. "Earned 2025") or a verify link to any entry if you want it shown.
 const certifications = [
   {
@@ -27,26 +32,26 @@ const certifications = [
 
 function CertCard({ cert }) {
   return (
-    <article className="panel cert-card">
+    <Card className="cert-card">
       <div className="cert-card-header">
         <span className="cert-issuer">{cert.issuer}</span>
         {cert.status ? <span className="cert-status">{cert.status}</span> : null}
       </div>
       <h3>{cert.name}</h3>
       <p>{cert.description}</p>
-    </article>
+    </Card>
   );
 }
 
 export default function Certifications() {
   return (
-    <section className="page">
-      <h2>Certifications</h2>
+    <Page>
+      <motion.h2 variants={rise}>Certifications</motion.h2>
       <div className="cert-grid">
         {certifications.map((cert) => (
           <CertCard key={cert.name} cert={cert} />
         ))}
       </div>
-    </section>
+    </Page>
   );
 }
