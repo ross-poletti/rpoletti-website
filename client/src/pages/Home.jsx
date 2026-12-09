@@ -11,9 +11,14 @@ const rightNow = [
     title: "A personal dashboard",
     detail: "Homelab and device status on one private page, headed for the cluster."
   },
-  { label: "Studying", title: "Computer Engineering", detail: "Cal Poly, San Luis Obispo" },
   { label: "Coaching", title: "Age-group and masters swimmers", detail: "SLO Swim Club" }
 ];
+
+// EDIT ME: this quarter's courses.
+const studying = {
+  program: "Computer Engineering at Cal Poly",
+  courses: ["Computer Security", "Networks", "Ethics in Technology", "Electric Circuit Analysis"]
+};
 
 const recentPosts = posts.slice(0, 3);
 
@@ -56,6 +61,15 @@ export default function Home() {
             </div>
           ))}
         </dl>
+        <div className="studying">
+          <h3 className="meta">Studying</h3>
+          <p className="studying-program">{studying.program}</p>
+          <ul className="course-list" aria-label="Courses this quarter">
+            {studying.courses.map((course) => (
+              <li key={course}>{course}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="home-posts" aria-labelledby="home-posts-title">

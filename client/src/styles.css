@@ -576,7 +576,7 @@ main {
 
 .right-now-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
 }
 
@@ -606,6 +606,49 @@ main {
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--text-2);
+}
+
+/* Studying: its own row under the grid, with this quarter's courses. */
+.studying {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 24px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.page .studying h3 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.studying-program {
+  font-stretch: 104%;
+  font-weight: 650;
+  font-size: 1.0625rem;
+}
+
+.course-list {
+  grid-column: 2;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.course-list li {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .home-posts {
@@ -1287,14 +1330,8 @@ main {
 }
 
 @media (max-width: 820px) {
-  .right-now-grid {
+  .course-list {
     grid-template-columns: 1fr 1fr;
-    row-gap: 24px;
-  }
-
-  .right-now-item:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
   }
 
   .project-list {
@@ -1360,6 +1397,20 @@ main {
   .right-now-item:first-child {
     border-top: 0;
     padding-top: 0;
+  }
+
+  .studying {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+    padding-top: 14px;
+  }
+
+  .studying-program {
+    margin-top: 6px;
+  }
+
+  .course-list {
+    grid-column: 1;
   }
 
   .home-posts {
