@@ -31,7 +31,7 @@ export default function Home() {
           <span className="cmd-ps">$</span> whoami
         </p>
         <h1 id="hero-name" className="hero-name">
-          Ross Poletti
+          Ross M. Poletti
         </h1>
         <p className="hero-intro">
           {/* EDIT ME: a sentence or two on what you're building or into right now. */}
