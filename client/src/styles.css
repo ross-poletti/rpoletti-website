@@ -8,29 +8,30 @@
   /* Type: system faces ship optical sizing + tracking tables (SF on Apple). */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Headings: a restrained slab serif, a quiet nod to letterpress / western
+     poster type. Body stays in the system sans for legibility. */
+  --font-display: "Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
-  /* Neutrals */
-  --bg: #121a2c;
-  --text: #f5f5f7;
-  --text-2: rgba(245, 245, 247, 0.76);
-  --text-3: rgba(245, 245, 247, 0.56);
-  --hairline: rgba(255, 255, 255, 0.1);
-  --hairline-strong: rgba(255, 255, 255, 0.17);
+  /* Warm neutrals: cream text on desert-dusk surfaces. */
+  --bg: #1c1020;
+  --text: #fbf3e6;
+  --text-2: rgba(251, 243, 230, 0.78);
+  --text-3: rgba(251, 243, 230, 0.58);
+  --hairline: rgba(255, 228, 196, 0.11);
+  --hairline-strong: rgba(255, 228, 196, 0.19);
 
-  /* One accent, used sparingly: active state, links, status. */
-  --accent: #5be3a6;
-  --accent-soft: rgba(91, 227, 166, 0.16);
-  --accent-line: rgba(91, 227, 166, 0.32);
-  --danger: #ff8a8a;
+  /* One accent, used sparingly: sunset gold. */
+  --accent: #f4b860;
+  --accent-soft: rgba(244, 184, 96, 0.15);
+  --accent-line: rgba(244, 184, 96, 0.36);
+  --danger: #ff8f7a;
 
-  /* Materials: bigger surfaces read thicker (more blur, deeper shadow). */
-  --material-thin: rgba(26, 32, 50, 0.5);
-  --material: rgba(22, 28, 44, 0.55);
-  --material-chrome: rgba(16, 22, 36, 0.6);
-  --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  /* Materials: smoked, warm glass. Bigger surfaces read thicker. */
+  --material-thin: rgba(44, 24, 32, 0.5);
+  --material: rgba(36, 20, 30, 0.56);
+  --material-chrome: rgba(26, 15, 28, 0.62);
+  --panel-highlight: inset 0 1px 0 rgba(255, 220, 180, 0.1);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.18);
   --shadow-lg: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.28),
     0 32px 80px rgba(0, 0, 0, 0.22);
@@ -82,28 +83,48 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* Aurora: mint, blue and violet light pooled over a deep teal-to-indigo
-     base. Bright where the eye starts (top), calmer behind long content. */
+  /* Desert dusk: night sky overhead, sunset burning down at the horizon. */
   background:
-    radial-gradient(70rem 46rem at 6% -12%, rgba(64, 224, 170, 0.4), transparent 60%),
-    radial-gradient(62rem 44rem at 102% -2%, rgba(96, 132, 255, 0.4), transparent 60%),
-    radial-gradient(56rem 40rem at 88% 72%, rgba(168, 112, 255, 0.24), transparent 62%),
-    radial-gradient(60rem 40rem at -4% 96%, rgba(40, 190, 210, 0.22), transparent 60%),
-    linear-gradient(160deg, #0f222b 0%, #131a35 52%, #1b1533 100%);
+    radial-gradient(90rem 30rem at 50% 104%, rgba(255, 170, 90, 0.6), transparent 70%),
+    radial-gradient(50rem 26rem at 82% 92%, rgba(255, 118, 78, 0.38), transparent 65%),
+    radial-gradient(44rem 22rem at 14% 96%, rgba(236, 110, 120, 0.28), transparent 65%),
+    linear-gradient(to bottom, #130e25 0%, #211638 30%, #401d3e 56%, #6c2a3e 78%, #a3473b 100%);
 }
 
-/* Faint dot grid (a nod to the homelab / terminal side), fading out
-   toward the bottom so it never competes with content. */
+/* Starfield. Two tile sizes so the pattern never visibly repeats; fades out
+   as the sky warms toward the horizon. Static: no twinkle loop. */
 #root::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px);
-  background-size: 28px 28px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 36px, rgba(255, 246, 230, 0.9), transparent),
+    radial-gradient(1px 1px at 132px 82px, rgba(255, 246, 230, 0.7), transparent),
+    radial-gradient(1px 1px at 210px 18px, rgba(255, 246, 230, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 78px 148px, rgba(255, 246, 230, 0.75), transparent),
+    radial-gradient(1px 1px at 182px 196px, rgba(255, 246, 230, 0.55), transparent),
+    radial-gradient(2px 2px at 300px 120px, rgba(255, 236, 200, 0.85), transparent),
+    radial-gradient(1px 1px at 46px 260px, rgba(255, 246, 230, 0.5), transparent),
+    radial-gradient(1px 1px at 270px 300px, rgba(255, 246, 230, 0.6), transparent);
+  background-size: 340px 340px, 340px 340px, 340px 340px, 340px 340px, 340px 340px,
+    520px 520px, 520px 520px, 520px 520px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 70%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 70%);
+}
+
+/* Mesa silhouettes and saguaros along the horizon. */
+#root::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 240px;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%236a2c48' fill-opacity='0.55' d='M0 150 L110 140 L170 140 L190 108 L330 108 L348 138 L520 150 L600 128 L700 128 L716 96 L870 96 L888 130 L1040 142 L1120 118 L1250 118 L1268 146 L1440 136 L1440 240 L0 240Z'/%3E%3Cpath fill='%233a1830' fill-opacity='0.85' d='M0 186 L80 182 L100 158 L250 158 L270 184 L470 194 L560 176 L650 176 L668 196 L900 202 L960 172 L1000 150 L1120 150 L1140 176 L1210 190 L1440 182 L1440 240 L0 240Z'/%3E%3Cpath fill='%231e0e1c' d='M0 214 Q360 204 720 212 T1440 208 L1440 240 L0 240Z'/%3E%3Crect x='300' y='150' width='12' height='66' rx='6' fill='%231e0e1c'/%3E%3Crect x='285' y='179.7' width='19' height='9' rx='4.5' fill='%231e0e1c'/%3E%3Crect x='285' y='161.88' width='9' height='23.759999999999998' rx='4.5' fill='%231e0e1c'/%3E%3Crect x='308' y='171.12' width='19' height='9' rx='4.5' fill='%231e0e1c'/%3E%3Crect x='318' y='155.28' width='9' height='21.78' rx='4.5' fill='%231e0e1c'/%3E%3Crect x='1182' y='166' width='12' height='50' rx='6' fill='%231e0e1c'/%3E%3Crect x='1167' y='188.5' width='19' height='9' rx='4.5' fill='%231e0e1c'/%3E%3Crect x='1167' y='175.0' width='9' height='18.0' rx='4.5' fill='%231e0e1c'/%3E%3Crect x='1190' y='182.0' width='19' height='9' rx='4.5' fill='%231e0e1c'/%3E%3Crect x='1200' y='170.0' width='9' height='16.5' rx='4.5' fill='%231e0e1c'/%3E%3C/svg%3E") bottom center / max(100%, 1200px) 240px no-repeat;
 }
 
 /* Fine grain keeps the large gradients from banding. */
@@ -118,7 +139,7 @@ body::after {
 }
 
 ::selection {
-  background: rgba(91, 227, 166, 0.3);
+  background: rgba(244, 184, 96, 0.35);
   color: var(--text);
 }
 
@@ -172,7 +193,7 @@ p {
   top: 100%;
   height: 24px;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(16, 22, 36, 0.45), transparent);
+  background: linear-gradient(to bottom, rgba(26, 15, 28, 0.45), transparent);
   opacity: 0;
   transition: opacity 240ms var(--ease-out);
 }
@@ -358,7 +379,7 @@ p {
   /* Solid on purpose: it sits inside the nav's own blur layer, and a
      translucent material stacked on another loses legibility (Chrome also
      composites a translucent fill here so page text ghosts through). */
-  background: #1c2338;
+  background: #2e1a28;
   box-shadow: var(--shadow-lg), var(--panel-highlight);
   transform-origin: top right; /* emerges from the Menu button */
 }
@@ -561,7 +582,7 @@ main {
   line-height: 0.98;
   letter-spacing: -0.05em;
   margin: 0 0 24px;
-  background: linear-gradient(170deg, #ffffff 35%, #c9f7e2 75%, #9fe9c8);
+  background: linear-gradient(175deg, #fff6e6 30%, #f6cf8f 68%, #e8995a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -569,7 +590,7 @@ main {
 }
 
 .hero-tagline {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: clamp(1.3rem, 2.4vw, 1.6rem);
   font-weight: 500;
   line-height: 1.3;
@@ -633,9 +654,9 @@ main {
   font-weight: 650;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
-  color: #06140d;
-  background: linear-gradient(145deg, #9bf5cb, var(--accent) 55%, #2fb37c);
-  box-shadow: 0 0 0 4px rgba(91, 227, 166, 0.1), 0 8px 24px rgba(91, 227, 166, 0.2);
+  color: #2a1610;
+  background: linear-gradient(145deg, #ffdca6, var(--accent) 50%, #d9774a);
+  box-shadow: 0 0 0 4px rgba(244, 184, 96, 0.12), 0 8px 24px rgba(244, 184, 96, 0.22);
 }
 
 .sidebar-card h3 {
@@ -734,13 +755,13 @@ main {
 
 .button-primary {
   background: var(--text);
-  color: #0a0b0c;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(255, 255, 255, 0.08);
+  color: #2a1610;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(255, 200, 140, 0.12);
 }
 
 .button-primary:hover {
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 32px rgba(255, 255, 255, 0.14);
+  background: #fffaf2;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 32px rgba(255, 200, 140, 0.18);
 }
 
 .button-secondary {
@@ -1126,7 +1147,7 @@ main {
 }
 
 .field select option {
-  background: #182036;
+  background: #26161f;
   color: var(--text);
 }
 
@@ -1191,6 +1212,35 @@ main {
 }
 
 /* ==========================================================================
+   Slab heading tracking
+   ========================================================================== */
+
+/* A slab serif is already tightly fitted: large sizes need only a touch of
+   negative tracking, small sizes none. */
+.hero h1 {
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.page h2 {
+  letter-spacing: -0.018em;
+}
+
+.home-posts-header h2,
+.subsection-heading {
+  letter-spacing: -0.01em;
+}
+
+.sidebar-card h3,
+.experience-role,
+.cert-card h3,
+.project-card h3,
+.blog-item h3 {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 
@@ -1219,6 +1269,11 @@ main {
   :root {
     --gutter: 20px;
     --nav-height: 58px;
+  }
+
+  #root::after {
+    height: 150px;
+    background-size: 1000px 150px;
   }
 
   .page {
@@ -1275,27 +1330,27 @@ main {
   }
 
   .site-nav {
-    background: #121a2c;
+    background: #1c1020;
   }
 
   .mobile-sheet {
-    background: #1c2338;
+    background: #2e1a28;
   }
 
   .panel {
-    background: #182036;
+    background: #26161f;
   }
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --text-2: rgba(245, 245, 247, 0.88);
-    --text-3: rgba(245, 245, 247, 0.72);
+    --text-2: rgba(251, 243, 230, 0.9);
+    --text-3: rgba(251, 243, 230, 0.74);
     --hairline: rgba(255, 255, 255, 0.3);
     --hairline-strong: rgba(255, 255, 255, 0.45);
   }
 
   .panel {
-    background: #161d31;
+    background: #22141c;
   }
 }
