@@ -1,67 +1,74 @@
+import Page from "../components/Page.jsx";
+
+// Newest first. `start`/`end` are the dates shown on the timeline.
 const experience = [
   {
     role: "IT Technician",
     company: "Redwire",
-    period: "Aug 2024 – Present",
-    location: "San Luis Obispo, CA · Part-time",
+    start: "Aug 2024",
+    end: "Present",
+    detail: "San Luis Obispo, part-time",
     description: "Supporting IT infrastructure on-site, part-time alongside coursework.",
-    skills: ["Information Technology Infrastructure"]
-  },
-  {
-    role: "Information Technology Intern",
-    company: "Redwire",
-    period: "May 2024 – Aug 2024",
-    location: "Part-time",
-    description: "IT infrastructure internship supporting hardware deployment and end-user support.",
-    skills: ["Dell Computers", "Laptops"]
+    skills: ["Information technology infrastructure"]
   },
   {
     role: "Swim Coach",
     company: "SLO Swim Club",
-    period: "Jun 2024 – Present",
-    location: "Part-time",
+    start: "Jun 2024",
+    end: "Present",
+    detail: "part-time",
     description: "Coaching age-group and masters swimmers, including meet-day operations.",
-    skills: ["USA Swimming Certified Coach", "Working with Children", "Sports Coaching"]
+    skills: ["USA Swimming certified coach", "Working with children", "Sports coaching"]
+  },
+  {
+    role: "Information Technology Intern",
+    company: "Redwire",
+    start: "May 2024",
+    end: "Aug 2024",
+    detail: "part-time",
+    description: "IT infrastructure internship supporting hardware deployment and end-user support.",
+    skills: ["Dell computers", "Laptops"]
   },
   {
     role: "Warehouse Team Member",
     company: "Farm Supply Company",
-    period: "Jun 2021 – May 2024",
-    location: "Part-time",
+    start: "Jun 2021",
+    end: "May 2024",
+    detail: "part-time",
     description: "Fulfilled customer orders of pet and ranch supplies and managed inventory levels.",
-    skills: ["Warehouse Operations", "Forklift Operation"]
+    skills: ["Warehouse operations", "Forklift operation"]
   }
 ];
 
-function ExperienceItem({ item }) {
-  return (
-    <article className="panel experience-item">
-      <div className="experience-header">
-        <div>
-          <h3 className="experience-role">{item.role}</h3>
-          <span className="experience-company">{item.company}</span>
-        </div>
-        <span className="experience-period">{item.period}</span>
-      </div>
-      <p className="experience-description">{item.description}</p>
-      <ul className="tag-list">
-        {item.skills.map((skill) => (
-          <li key={skill}>{skill}</li>
-        ))}
-      </ul>
-    </article>
-  );
-}
-
 export default function Experience() {
   return (
-    <section className="page">
+    <Page>
       <h2>Experience</h2>
-      <div className="experience-list">
+      <ol className="timeline">
         {experience.map((item) => (
-          <ExperienceItem key={`${item.company}-${item.role}`} item={item} />
+          <li
+            className="timeline-item"
+            data-current={item.end === "Present" || undefined}
+            key={`${item.company}-${item.role}`}
+          >
+            <p className="timeline-date meta">
+              <time>{item.start}</time> to <time>{item.end}</time>
+            </p>
+            <div className="timeline-body">
+              <h3>{item.role}</h3>
+              <p className="timeline-org">
+                {item.company}, {item.detail}
+              </p>
+              <p>{item.description}</p>
+              <ul className="tag-list">
+                {item.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
         ))}
-      </div>
-    </section>
+      </ol>
+    </Page>
   );
 }

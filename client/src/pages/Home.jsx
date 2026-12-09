@@ -1,102 +1,100 @@
 import { Link } from "react-router-dom";
+import Page from "../components/Page.jsx";
+import PostCard from "../components/PostCard.jsx";
+import Cmd from "../components/Cmd.jsx";
 import { posts } from "../data/posts.js";
 
-// EDIT ME: adjust to whatever you want surfaced in the sidebar's quick-facts panel.
-const quickFacts = [
-  { label: "Studying", value: "Computer Engineering, Cal Poly" },
-  { label: "Currently", value: "IT Technician at Redwire" },
-  { label: "Location", value: "San Luis Obispo, CA" },
-  { label: "Certified", value: "CompTIA Security+, A+" }
+// EDIT ME: what you're doing right now. Keep each line short.
+const rightNow = [
+  { label: "Working", title: "IT Technician", detail: "Redwire, San Luis Obispo" },
+  {
+    label: "Building",
+    title: "A personal dashboard",
+    detail: "Homelab and device status on one private page, headed for the cluster."
+  },
+  { label: "Coaching", title: "Age-group and masters swimmers", detail: "SLO Swim Club" }
 ];
+
+// EDIT ME: this quarter's courses.
+const studying = {
+  program: "Computer Engineering at Cal Poly",
+  courses: ["Computer Security", "Networks", "Ethics in Technology", "Electric Circuit Analysis"]
+};
 
 const recentPosts = posts.slice(0, 3);
 
-function formatDate(dateString) {
-  return new Date(`${dateString}T00:00:00`).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  });
-}
-
 export default function Home() {
   return (
-    <div className="home-layout">
-      <div className="home-main">
-        <section className="hero">
-          <p className="eyebrow">$ whoami</p>
-          <h1>Ross Poletti</h1>
-          <p className="hero-tagline">
-            Cal Poly Computer Engineering student, IT technician, and self-hosted
-            infrastructure enthusiast.
-          </p>
-          <p className="hero-body">
-            {/* EDIT ME: a sentence or two on what you're building, studying, or into right now. */}
-            My work spans coursework, client projects, and the self-hosted
-            infrastructure I design and maintain independently.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" to="/projects">
-              View Projects
-            </Link>
-            <Link className="button button-secondary" to="/contact">
-              Get in Touch
-            </Link>
-          </div>
-        </section>
+    <Page as="div" className="page home">
+      <section className="hero" aria-labelledby="hero-name">
+        <p className="hero-cmd" aria-hidden="true">
+          <span className="cmd-ps">$</span> whoami
+        </p>
+        <h1 id="hero-name" className="hero-name">
+          Ross Poletti
+        </h1>
+        <p className="hero-intro">
+          {/* EDIT ME: a sentence or two on what you're building or into right now. */}
+          I study computer engineering at Cal Poly and work as an IT technician at
+          Redwire. At home I run a small Kubernetes cluster that hosts this site and
+          the other things I build.
+        </p>
+        <div className="hero-actions">
+          <Link className="button button-primary" to="/projects">
+            See the homelab and projects
+          </Link>
+          <Link className="button button-secondary" to="/contact">
+            Contact me
+          </Link>
+        </div>
+      </section>
 
-        <section className="home-posts">
-          <div className="home-posts-header">
-            <h2>Latest from the blog</h2>
-            <Link className="project-link" to="/blog">
-              View all &rarr;
-            </Link>
-          </div>
-          {recentPosts.length ? (
-            <div className="blog-list">
-              {recentPosts.map((post) => (
-                <article className="panel blog-item" key={post.slug}>
-                  <span className="blog-date">{formatDate(post.date)}</span>
-                  <h3>
-                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
-                  </h3>
-                  <p>{post.excerpt}</p>
-                </article>
-              ))}
+      <section className="right-now" aria-labelledby="right-now-title">
+        <h2 id="right-now-title" className="right-now-title">
+          <span className="status-dot" aria-hidden="true" />
+          Right now
+          <Cmd className="cmd-end">uptime</Cmd>
+        </h2>
+        <dl className="right-now-grid">
+          {rightNow.map((item) => (
+            <div className="right-now-item" key={item.label}>
+              <dt className="meta">{item.label}</dt>
+              <dd>
+                <strong>{item.title}</strong>
+                <span>{item.detail}</span>
+              </dd>
             </div>
-          ) : (
-            <p className="page-intro">No posts yet — check back soon.</p>
-          )}
-        </section>
-      </div>
-
-      <aside className="home-sidebar">
-        <div className="panel sidebar-card">
-          {/* EDIT ME: swap this for a real photo — drop an image in client/public
-             and replace the initials div below with an <img>. */}
-          <div className="avatar" aria-hidden="true">
-            RP
-          </div>
-          <h3>Ross Poletti</h3>
-          <p className="sidebar-tagline">Computer Engineering student &amp; IT technician</p>
-          <p className="sidebar-bio">
-            Cal Poly student based in San Luis Obispo, currently serving as an IT
-            Technician at Redwire and a swim coach at SLO Swim Club.
-          </p>
-        </div>
-
-        <div className="panel sidebar-card">
-          <h3 className="sidebar-heading">Quick Facts</h3>
-          <dl className="fact-list">
-            {quickFacts.map((fact) => (
-              <div className="fact-row" key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
+          ))}
+        </dl>
+        <div className="studying">
+          <h3 className="meta">Studying</h3>
+          <p className="studying-program">{studying.program}</p>
+          <ul className="course-list" aria-label="Courses this quarter">
+            {studying.courses.map((course) => (
+              <li key={course}>{course}</li>
             ))}
-          </dl>
+          </ul>
         </div>
-      </aside>
-    </div>
+      </section>
+
+      <section className="home-posts" aria-labelledby="home-posts-title">
+        <div className="section-head">
+          <h2 id="home-posts-title">Latest writing</h2>
+          <Cmd>ls ~/blog</Cmd>
+          <Link className="text-link" to="/blog">
+            All posts
+          </Link>
+        </div>
+        {recentPosts.length ? (
+          <div className="post-list">
+            {recentPosts.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        ) : (
+          <p className="page-intro">No posts yet.</p>
+        )}
+      </section>
+    </Page>
   );
 }

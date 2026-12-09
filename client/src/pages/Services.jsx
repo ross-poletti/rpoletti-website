@@ -1,4 +1,9 @@
 import { useState } from "react";
+import { motion } from "motion/react";
+import Page from "../components/Page.jsx";
+import Card from "../components/Card.jsx";
+import FormStatus from "../components/FormStatus.jsx";
+import { rise } from "../lib/motion.js";
 
 const offerings = [
   {
@@ -67,25 +72,27 @@ export default function Services() {
   }
 
   return (
-    <section className="page">
-      <h2>Services</h2>
-      <p className="page-intro">
+    <Page>
+      <motion.h2 variants={rise}>Services</motion.h2>
+      <motion.p className="page-intro" variants={rise}>
         {/* EDIT ME: adjust the service area / description as you see fit. */}
         I provide personal technology services across California's Central Coast,
         including server management, and custom PC builds and maintenance.
-      </p>
+      </motion.p>
 
       <div className="project-grid">
         {offerings.map((offering) => (
-          <article className="panel project-card" key={offering.name}>
+          <Card className="project-card" key={offering.name}>
             <h3>{offering.name}</h3>
             <p>{offering.description}</p>
-          </article>
+          </Card>
         ))}
       </div>
 
-      <h3 className="subsection-heading">Request a Service</h3>
-      <form className="panel contact-form" onSubmit={handleSubmit}>
+      <motion.h3 className="subsection-heading" variants={rise}>
+        Request a Service
+      </motion.h3>
+      <Card as="form" className="contact-form" onSubmit={handleSubmit}>
         <input
           type="text"
           name="website"
@@ -150,13 +157,12 @@ export default function Services() {
           {status === "sending" ? "Sending..." : "Request Service"}
         </button>
 
-        {status === "success" ? (
-          <div className="status-card">
-            Thank you for your request. I will respond as soon as possible.
-          </div>
-        ) : null}
-        {status === "error" ? <div className="status-card error">{errorText}</div> : null}
-      </form>
-    </section>
+        <FormStatus
+          status={status}
+          successText="Thank you for your request. I will respond as soon as possible."
+          errorText={errorText}
+        />
+      </Card>
+    </Page>
   );
 }

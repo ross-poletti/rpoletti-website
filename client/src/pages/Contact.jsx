@@ -1,4 +1,9 @@
 import { useState } from "react";
+import { motion } from "motion/react";
+import Page from "../components/Page.jsx";
+import Card from "../components/Card.jsx";
+import FormStatus from "../components/FormStatus.jsx";
+import { rise } from "../lib/motion.js";
 
 const initialForm = { name: "", email: "", message: "", website: "" };
 
@@ -37,9 +42,15 @@ export default function Contact() {
   }
 
   return (
-    <section className="page">
-      <h2>Contact</h2>
-      <form className="panel contact-form" onSubmit={handleSubmit}>
+    <Page>
+      <motion.h2 variants={rise}>Contact</motion.h2>
+      <motion.p className="page-intro" variants={rise}>
+        Have a project in mind, a question about my homelab, or just want to talk
+        tech? I'm always happy to hear from other students, IT folks, and anyone
+        curious about self-hosting. Send a message below and I'll get back to you
+        as soon as I can.
+      </motion.p>
+      <Card as="form" className="contact-form" onSubmit={handleSubmit}>
         <input
           type="text"
           name="website"
@@ -87,11 +98,12 @@ export default function Contact() {
           {status === "sending" ? "Sending..." : "Send Message"}
         </button>
 
-        {status === "success" ? (
-          <div className="status-card">Thank you — your message has been sent.</div>
-        ) : null}
-        {status === "error" ? <div className="status-card error">{errorText}</div> : null}
-      </form>
-    </section>
+        <FormStatus
+          status={status}
+          successText="Thank you — your message has been sent."
+          errorText={errorText}
+        />
+      </Card>
+    </Page>
   );
 }

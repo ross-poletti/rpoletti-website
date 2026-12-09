@@ -1,36 +1,24 @@
-import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import Page from "../components/Page.jsx";
+import PostCard from "../components/PostCard.jsx";
 import { posts } from "../data/posts.js";
-
-function formatDate(dateString) {
-  return new Date(`${dateString}T00:00:00`).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  });
-}
+import { rise } from "../lib/motion.js";
 
 export default function Blog() {
   return (
-    <section className="page">
-      <h2>Blog</h2>
+    <Page>
+      <motion.h2 variants={rise}>Blog</motion.h2>
       {posts.length ? (
         <div className="blog-list">
           {posts.map((post) => (
-            <article className="panel blog-item" key={post.slug}>
-              <span className="blog-date">{formatDate(post.date)}</span>
-              <h3>
-                <Link to={`/blog/${post.slug}`}>{post.title}</Link>
-              </h3>
-              <p>{post.excerpt}</p>
-              <Link className="project-link" to={`/blog/${post.slug}`}>
-                Read more &rarr;
-              </Link>
-            </article>
+            <PostCard key={post.slug} post={post} />
           ))}
         </div>
       ) : (
-        <p className="page-intro">No posts yet — check back soon.</p>
+        <motion.p className="page-intro" variants={rise}>
+          No posts yet — check back soon.
+        </motion.p>
       )}
-    </section>
+    </Page>
   );
 }
