@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { snappy } from "../lib/motion.js";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const links = [
   { to: "/about", label: "About" },
@@ -78,19 +79,22 @@ export default function Nav() {
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className="menu-icon" data-open={menuOpen || undefined} aria-hidden="true">
-            <span />
-            <span />
-          </span>
-          Menu
-        </button>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="menu-icon" data-open={menuOpen || undefined} aria-hidden="true">
+              <span />
+              <span />
+            </span>
+            Menu
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
